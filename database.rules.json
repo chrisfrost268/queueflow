@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "members": {
+      ".read": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin' && auth.uid !== $uid",
+        ".validate": "newData.hasChildren(['approved','role']) && newData.child('approved').isBoolean() && (newData.child('role').val() === 'admin' || (newData.child('role').val() === 'employee' && newData.child('agentId').isString() && root.child('queueflow/team').child(newData.child('agentId').val()).exists()))"
+      }
+    },
+    "requests": {
+      ".read": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin' || (auth != null && auth.uid === $uid && !data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['email']) && newData.child('email').isString() && (auth.uid !== $uid || newData.child('email').val() === auth.token.email)",
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 320"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "queueflow": {
+      ".read": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true",
+      "team": {
+        ".write": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin'"
+      },
+      "minimum": {
+        ".write": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin'",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+      },
+      "plans": {
+        ".write": "auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin'"
+      },
+      "statuses": {
+        "$id": {
+          ".write": "(auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin' || (auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'employee' && root.child('members').child(auth.uid).child('agentId').val() === $id)) && root.child('queueflow/team').child($id).exists()",
+          ".validate": "newData.hasChildren(['status','end','changedAt','changedBy']) && newData.child('changedBy').val() === auth.uid && newData.child('changedAt').isNumber() && newData.child('changedAt').val() <= now + 10000 && newData.child('changedAt').val() >= now - 10000 && newData.child('end').isNumber() && ((newData.child('status').val() === 'Break' || newData.child('status').val() === 'Lunch') ? (newData.child('end').val() > newData.child('changedAt').val() && newData.child('end').val() <= now + 10800000) : (newData.child('end').val() === 0 && (newData.child('status').val() === 'On Queue' || newData.child('status').val() === 'Offline' || newData.child('status').val() === 'Meeting')))"
+        }
+      },
+      "history": {
+        "$id": {
+          "$event": {
+            ".write": "(auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'admin' || (auth != null && root.child('members').child(auth.uid).child('approved').val() === true && root.child('members').child(auth.uid).child('role').val() === 'employee' && root.child('members').child(auth.uid).child('agentId').val() === $id)) && root.child('queueflow/team').child($id).exists() && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['status','end','changedAt','changedBy']) && newData.child('changedBy').val() === auth.uid && newData.child('changedAt').isNumber() && newData.child('changedAt').val() <= now + 10000 && newData.child('changedAt').val() >= now - 10000 && newData.child('end').isNumber() && ((newData.child('status').val() === 'Break' || newData.child('status').val() === 'Lunch') ? (newData.child('end').val() > newData.child('changedAt').val() && newData.child('end').val() <= now + 10800000) : (newData.child('end').val() === 0 && (newData.child('status').val() === 'On Queue' || newData.child('status').val() === 'Offline' || newData.child('status').val() === 'Meeting')))"
+          }
+        }
+      }
+    }
+  }
+}
