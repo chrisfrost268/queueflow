@@ -119,6 +119,10 @@
         "$id": {
           ".write": "(auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') && !data.exists() && newData.exists()"
         }
+      },
+      "ticketBuzz": {
+        ".write": "auth != null && (root.child('ktn6/locks').child(newData.child('name').val()).val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com')) && (!data.exists() || now - data.child('at').val() >= 15000)",
+        ".validate": "newData.hasChildren(['name','at','line']) && newData.child('name').isString() && newData.child('line').isString() && newData.child('line').val().length <= 180 && newData.child('at').val() === now"
       }
     }
   }
