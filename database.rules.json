@@ -75,6 +75,50 @@
           }
         }
       }
+    },
+    "ktn6": {
+      ".read": "auth != null",
+      "admins": {
+        "$uid": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com'",
+          ".validate": "newData.val() === true"
+        }
+      },
+      "locks": {
+        "$name": {
+          ".write": "($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'CL' || $name === 'Ben') && ((auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true)) || (auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))))",
+          ".validate": "newData.isString()"
+        }
+      },
+      "statuses": {
+        "$name": {
+          ".write": "($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'CL' || $name === 'Ben') && ((auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true)) || (auth != null && root.child('ktn6/locks').child($name).val() === auth.uid))",
+          ".validate": "newData.hasChildren(['status','end','at']) && newData.child('end').isNumber() && newData.child('at').val() === now && (newData.child('status').val() === 'On Queue' || newData.child('status').val() === 'Break' || newData.child('status').val() === 'Lunch' || newData.child('status').val() === 'Meeting' || newData.child('status').val() === 'Offline')"
+        }
+      },
+      "explanations": {
+        "$name": {
+          "$event": {
+            ".write": "($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'CL' || $name === 'Ben') && ((auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true)) || ((auth != null && root.child('ktn6/locks').child($name).val() === auth.uid) && !data.exists() && newData.exists()))",
+            ".validate": "newData.hasChildren(['reason','kind','at']) && newData.child('reason').isString() && newData.child('reason').val().length <= 500"
+          }
+        }
+      },
+      "shifts": {
+        "$name": {
+          ".write": "(auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true))"
+        }
+      },
+      "announcements": {
+        "$id": {
+          ".write": "(auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true))"
+        }
+      },
+      "audit": {
+        "$id": {
+          ".write": "(auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' || (auth != null && root.child('ktn6/admins').child(auth.uid).val() === true)) && !data.exists()"
+        }
+      }
     }
   }
 }
