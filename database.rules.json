@@ -149,6 +149,12 @@
             }
           }
         }
+      },
+      "avatars": {
+        "$name": {
+          ".write": "(((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) && $name === 'CL') || (auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && ($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'Ben') && root.child('ktn6/locks').child($name).val() === auth.uid))",
+          ".validate": "newData.isString() && newData.val().length <= 60000 && newData.val().matches(/^data:image\\/jpeg;base64,[A-Za-z0-9+\\/]+={0,2}$/)"
+        }
       }
     },
     "queueflowAdmin": {
