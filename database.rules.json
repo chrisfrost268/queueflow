@@ -124,6 +124,12 @@
       "ticketBuzz": {
         ".write": "auth != null && (root.child('ktn6/locks').child(newData.child('name').val()).val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' && auth.token.firebase.sign_in_provider === 'google.com')) && (!data.exists() || now - data.child('at').val() >= 15000)",
         ".validate": "newData.hasChildren(['name','at','line']) && newData.child('name').isString() && newData.child('line').isString() && newData.child('line').val().length <= 180 && newData.child('at').val() === now"
+      },
+      "pto": {
+        "$id": {
+          ".write": "((auth != null && auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com' && auth.token.firebase.sign_in_provider === 'google.com')) || (auth != null && (root.child('ktn6/locks/Alex').val() === auth.uid || root.child('ktn6/locks/Jill').val() === auth.uid || root.child('ktn6/locks/Aimee').val() === auth.uid || root.child('ktn6/locks/Sasha').val() === auth.uid || root.child('ktn6/locks/Manuel').val() === auth.uid || root.child('ktn6/locks/Jason').val() === auth.uid || root.child('ktn6/locks/Arielle').val() === auth.uid || root.child('ktn6/locks/CL').val() === auth.uid || root.child('ktn6/locks/Ben').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['member','start','end','message','at']) && newData.child('member').isString() && (newData.child('member').val() === 'Alex' || newData.child('member').val() === 'Jill' || newData.child('member').val() === 'Aimee' || newData.child('member').val() === 'Sasha' || newData.child('member').val() === 'Manuel' || newData.child('member').val() === 'Jason' || newData.child('member').val() === 'Arielle' || newData.child('member').val() === 'CL' || newData.child('member').val() === 'Ben') && newData.child('start').isString() && newData.child('start').val().matches(/^\\d{4}-\\d{2}-\\d{2}$/) && newData.child('end').isString() && newData.child('end').val().matches(/^\\d{4}-\\d{2}-\\d{2}$/) && newData.child('message').isString() && newData.child('message').val().length <= 180 && newData.child('at').val() === now"
+        }
       }
     }
   }
