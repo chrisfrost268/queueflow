@@ -177,6 +177,33 @@
           ".validate": false
         }
       }
+    },
+    "ktn6MemberHistory": {
+      ".read": "((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) || (auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && (root.child('ktn6/locks/Alex').val() === auth.uid || root.child('ktn6/locks/Jill').val() === auth.uid || root.child('ktn6/locks/Aimee').val() === auth.uid || root.child('ktn6/locks/Sasha').val() === auth.uid || root.child('ktn6/locks/Manuel').val() === auth.uid || root.child('ktn6/locks/Jason').val() === auth.uid || root.child('ktn6/locks/Arielle').val() === auth.uid || root.child('ktn6/locks/Ben').val() === auth.uid)))",
+      "$name": {
+        "$event": {
+          ".write": "(((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) && ($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'CL' || $name === 'Ben')) || (((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) && $name === 'CL') || (auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && ($name === 'Alex' || $name === 'Jill' || $name === 'Aimee' || $name === 'Sasha' || $name === 'Manuel' || $name === 'Jason' || $name === 'Arielle' || $name === 'Ben') && root.child('ktn6/locks').child($name).val() === auth.uid))) && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['status','end','at','actor','action']) && (newData.child('status').val() === 'On Queue' || newData.child('status').val() === 'Break' || newData.child('status').val() === 'Lunch' || newData.child('status').val() === 'RRB' || newData.child('status').val() === 'Meeting' || newData.child('status').val() === 'Offline') && newData.child('end').isNumber() && newData.child('end').val() >= 0 && newData.child('at').val() === now && (((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) && newData.child('actor').val() === 'CL') || (auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && $name !== 'CL' && newData.child('actor').val() === $name && root.child('ktn6/locks').child($name).val() === auth.uid)) && (newData.child('action').val() === 'status' || (newData.child('status').val() === 'Offline' && ((newData.child('action').val() === 'release' && newData.child('actor').val() === $name) || (newData.child('action').val() === 'unlock' && (auth != null && auth.token.firebase.sign_in_provider === 'google.com' && ((auth.token.email_verified === true && auth.token.email === 'chrisfrost268@gmail.com') || (root.child('queueflowAdmin/googleSubject').isString() && auth.token.firebase.identities != null && auth.token.firebase.identities['google.com'] != null && auth.token.firebase.identities['google.com'][0] === root.child('queueflowAdmin/googleSubject').val()))) && $name !== 'CL')))) && newData.parent().parent().parent().child('ktn6/statuses').child($name).child('at').val() === now && newData.parent().parent().parent().child('ktn6/statuses').child($name).child('status').val() === newData.child('status').val() && newData.parent().parent().parent().child('ktn6/statuses').child($name).child('end').val() === newData.child('end').val() && (newData.child('action').val() === 'status' || !newData.parent().parent().parent().child('ktn6/locks').child($name).exists())",
+          "status": {
+            ".validate": "newData.isString()"
+          },
+          "end": {
+            ".validate": "newData.isNumber()"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "actor": {
+            ".validate": "newData.isString()"
+          },
+          "action": {
+            ".validate": "newData.isString()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
